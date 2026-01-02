@@ -1,15 +1,22 @@
 import React from 'react';
-import { ErrorBoundary } from './components/ErrorBoundary';
-import { Logger } from './utils/logger';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Login from './components/Login';
+import Register from './components/Register';
+import Home from './components/Home';
 
 const App: React.FC = () => {
-  Logger.info('App rendered');
   return (
-    <ErrorBoundary>
-      <div>
-        <h1>React Project</h1>
-      </div>
-    </ErrorBoundary>
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+      </Router>
+    </AuthProvider>
   );
 };
 
